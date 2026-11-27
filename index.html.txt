@@ -1,0 +1,1569 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unit 7: A Christmas Carol — 互動式英文複習網</title>
+  <style>
+    :root {
+      --bg: #fdfbf7;
+      --surface: #ffffff;
+      --surface-warm: #fff8eb;
+      --primary: #1e3a5f;
+      --primary-light: #2c5282;
+      --accent: #d97706;
+      --accent-light: #fef3c7;
+      --holly: #15803d;
+      --holly-light: #dcfce7;
+      --crimson: #b91c1c;
+      --crimson-light: #fee2e2;
+      --text: #1f2937;
+      --text-muted: #6b7280;
+      --border: #e5e7eb;
+      --shadow: 0 4px 16px rgba(30, 58, 95, 0.08);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #162b49 0%, #1e3a5f 60%, #2a4d7a 100%);
+      color: #fff;
+      padding: 24px 20px 20px;
+      border-bottom: 4px solid var(--accent);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .header-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .title-block h1 {
+      margin: 0;
+      font-size: 1.65rem;
+      letter-spacing: 0.3px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .title-block p {
+      margin: 4px 0 0;
+      color: #cbd5e1;
+      font-size: 0.92rem;
+    }
+
+    .student-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      padding: 8px 12px;
+      border-radius: 10px;
+      backdrop-filter: blur(4px);
+    }
+
+    .student-box label {
+      font-size: 0.88rem;
+      color: #e2e8f0;
+      white-space: nowrap;
+    }
+
+    .student-box input {
+      border: 1px solid rgba(255,255,255,0.3);
+      background: rgba(255,255,255,0.92);
+      color: var(--text);
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 0.92rem;
+      width: 140px;
+    }
+
+    /* Sticky Dashboard */
+    .dashboard-bar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+      padding: 10px 20px;
+    }
+
+    .dashboard-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .stats-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      background: #f3f4f6;
+    }
+
+    .stat-pill.score {
+      background: var(--accent-light);
+      color: #92400e;
+    }
+
+    .stat-pill.perfect {
+      background: var(--holly-light);
+      color: var(--holly);
+      animation: pulse 1.5s infinite;
+    }
+
+    .stat-pill.mistakes {
+      background: var(--crimson-light);
+      color: var(--crimson);
+      cursor: pointer;
+    }
+
+    .progress-wrap {
+      flex: 1;
+      min-width: 160px;
+      max-width: 280px;
+    }
+
+    .progress-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 3px;
+    }
+
+    .progress-track {
+      height: 9px;
+      background: #e5e7eb;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--holly));
+      transition: width 0.35s ease;
+    }
+
+    /* Navigation Tabs */
+    .container {
+      max-width: 1020px;
+      margin: 22px auto 60px;
+      padding: 0 16px;
+    }
+
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .nav-btn {
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-btn:hover {
+      border-color: var(--primary);
+      background: #f8fafc;
+    }
+
+    .nav-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(30, 58, 95, 0.2);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: rgba(0, 0, 0, 0.1);
+    }
+
+    .nav-btn.active .badge {
+      background: rgba(255, 255, 255, 0.25);
+      color: #fff;
+    }
+
+    .badge-red {
+      background: var(--crimson);
+      color: #fff !important;
+    }
+
+    /* Sections */
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+      animation: fadeIn 0.25s ease;
+    }
+
+    /* Sub-tabs in Study Hub */
+    .sub-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .sub-tab-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .sub-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text-muted);
+    }
+
+    .sub-btn.active {
+      background: var(--accent-light);
+      color: #92400e;
+      border-color: var(--accent);
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .word-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1px dashed var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+    }
+
+    .word-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .phonetic {
+      font-size: 0.92rem;
+      font-weight: 400;
+      color: var(--text-muted);
+      font-family: "Lucida Sans Unicode", "Arial Unicode MS", sans-serif;
+    }
+
+    .speak-btn {
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: var(--primary);
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: background 0.15s;
+    }
+
+    .speak-btn:hover {
+      background: #e2e8f0;
+    }
+
+    .entry-block {
+      margin-bottom: 12px;
+      padding: 10px 12px;
+      background: #fafafa;
+      border-radius: 10px;
+      border-left: 4px solid var(--accent);
+    }
+
+    .entry-block.derivative {
+      border-left-color: #64748b;
+      background: #f8fafc;
+    }
+
+    .pos-tag {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 5px;
+      margin-right: 6px;
+    }
+
+    .collocation {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 0.86rem;
+      color: #b45309;
+      font-weight: 700;
+      background: var(--accent-light);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .example-row {
+      margin-top: 6px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.96rem;
+      color: #111827;
+    }
+
+    .hide-zh .zh-text {
+      filter: blur(5px);
+      transition: filter 0.2s;
+      cursor: pointer;
+    }
+    .hide-zh .zh-text:hover {
+      filter: none;
+    }
+
+    /* Quiz Styling */
+    .quiz-controls {
+      background: var(--surface-warm);
+      border: 1px solid #fde68a;
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      background: #fff;
+      border: 1px solid #fcd34d;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .mode-switch button {
+      border: none;
+      background: transparent;
+      padding: 6px 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: #78350f;
+    }
+
+    .mode-switch button.active {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .q-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+      transition: border-color 0.2s;
+    }
+
+    .q-card.status-correct {
+      border-color: var(--holly);
+      background: #f0fdf4;
+    }
+
+    .q-card.status-corrected {
+      border-color: #0284c7;
+      background: #f0f9ff;
+    }
+
+    .q-card.status-wrong {
+      border-color: var(--crimson);
+      background: #fef2f2;
+    }
+
+    .q-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .q-tag {
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 3px 11px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      color: var(--primary);
+    }
+
+    .q-status-badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+
+    .q-status-badge.correct { background: var(--holly-light); color: var(--holly); }
+    .q-status-badge.corrected { background: #e0f2fe; color: #0369a1; }
+    .q-status-badge.wrong { background: var(--crimson-light); color: var(--crimson); }
+
+    .q-prompt {
+      font-size: 1.06rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+      color: #111827;
+    }
+
+    .blank-highlight {
+      display: inline-block;
+      min-width: 72px;
+      border-bottom: 2px solid var(--primary);
+      text-align: center;
+      color: var(--primary);
+      padding: 0 6px;
+      font-weight: 700;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+    }
+
+    .opt-btn {
+      text-align: left;
+      padding: 10px 14px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: #f8fafc;
+    }
+
+    .opt-btn:disabled {
+      cursor: default;
+      opacity: 0.85;
+    }
+
+    .opt-btn.picked-correct {
+      border-color: var(--holly);
+      background: var(--holly-light);
+      color: #14532d;
+      font-weight: 700;
+    }
+
+    .opt-btn.picked-wrong {
+      border-color: var(--crimson);
+      background: var(--crimson-light);
+      color: #7f1d1d;
+      font-weight: 700;
+    }
+
+    .typing-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .typing-input {
+      padding: 9px 12px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.98rem;
+      min-width: 220px;
+      flex: 1;
+      max-width: 340px;
+    }
+
+    .submit-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 9px 18px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .submit-btn:hover {
+      background: var(--primary-light);
+    }
+
+    .feedback-box {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 9px;
+      font-size: 0.9rem;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--border);
+    }
+
+    /* Grammar section header */
+    .grammar-intro {
+      background: linear-gradient(135deg, #eff6ff 0%, #fffbeb 100%);
+      border: 1px solid #bfdbfe;
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin: 22px 0 14px;
+    }
+
+    .grammar-intro h3 {
+      margin: 0 0 6px;
+      color: var(--primary);
+    }
+
+    .grammar-formula {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      padding: 3px 10px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      margin-bottom: 8px;
+    }
+
+    /* Mistake Notebook */
+    .mistake-banner {
+      background: linear-gradient(135deg, #fff1f2 0%, #fffbeb 100%);
+      border: 1.5px solid #fecdd3;
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      background: #fff;
+      border-radius: var(--radius);
+      border: 1px dashed #cbd5e1;
+    }
+
+    /* Celebration Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #fff;
+      max-width: 480px;
+      width: 100%;
+      border-radius: 18px;
+      padding: 28px 24px;
+      text-align: center;
+      border: 4px solid var(--accent);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+      animation: popIn 0.3s ease;
+    }
+
+    .modal-score {
+      font-size: 3rem;
+      font-weight: 900;
+      color: var(--holly);
+      margin: 8px 0;
+    }
+
+    .btn-outline {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-outline:hover {
+      background: #f3f4f6;
+    }
+
+    .btn-danger {
+      border-color: #fca5a5;
+      color: var(--crimson);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+
+    @media (max-width: 640px) {
+      .title-block h1 { font-size: 1.3rem; }
+      .options-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="title-block">
+      <h1>🎄 Unit 7: A Christmas Carol 互動複習</h1>
+      <p>Words for Production (19字/34例句) ・ Idioms & Phrases (7片語) ・ 課文三大句型 (9題) ・ 錯題本滿分挑戰</p>
+    </div>
+    <div class="student-box">
+      <label for="studentNameInput">學生姓名：</label>
+      <input type="text" id="studentNameInput" placeholder="請輸入姓名 / 座號" />
+    </div>
+  </div>
+</header>
+
+<div class="dashboard-bar">
+  <div class="dashboard-inner">
+    <div class="stats-group">
+      <div class="stat-pill score" id="scorePill">
+        🏆 目前得分：<span id="scoreValue">0</span> / 100
+      </div>
+      <div class="stat-pill mistakes" onclick="switchTab('mistakes')" title="點擊前往錯題本複習">
+        📕 待訂正錯題：<span id="mistakeCount">0</span> 題
+      </div>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-label">
+        <span>總作答進度 (<span id="answeredCount">0</span> / 50 題)</span>
+        <span id="masteryText">0%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+
+    <div style="display:flex; gap:8px; align-items:center;">
+      <button class="btn-outline" onclick="openSummaryIfReady()" id="certBtn" style="display:none;">🎓 查看滿分證書</button>
+      <button class="btn-outline btn-danger" onclick="resetAllProgress()">↺ 重置進度</button>
+    </div>
+  </div>
+</div>
+
+<main class="container">
+  <div class="nav-tabs">
+    <button class="nav-btn active" data-tab="study" onclick="switchTab('study')">
+      📖 單字・片語・句型總覽
+    </button>
+    <button class="nav-btn" data-tab="vocab" onclick="switchTab('vocab')">
+      ✍️ Words for Production 測驗 <span class="badge" id="badge-vocab">0/34</span>
+    </button>
+    <button class="nav-btn" data-tab="idioms" onclick="switchTab('idioms')">
+      💡 Idioms & Phrases 測驗 <span class="badge" id="badge-idioms">0/7</span>
+    </button>
+    <button class="nav-btn" data-tab="grammar" onclick="switchTab('grammar')">
+      🧩 課文三大句型測驗 <span class="badge" id="badge-grammar">0/9</span>
+    </button>
+    <button class="nav-btn" data-tab="mistakes" onclick="switchTab('mistakes')">
+      📕 錯題本複習 <span class="badge badge-red" id="badge-mistakes">0</span>
+    </button>
+  </div>
+
+  <!-- TAB 1: STUDY HUB -->
+  <section id="tab-study" class="tab-panel active">
+    <div class="sub-tabs">
+      <div class="sub-tab-buttons">
+        <button class="sub-btn active" onclick="switchStudySub('words', this)">Words for Production (19字)</button>
+        <button class="sub-btn" onclick="switchStudySub('idioms', this)">Idioms & Phrases (7片語)</button>
+        <button class="sub-btn" onclick="switchStudySub('patterns', this)">課文三大重要句型</button>
+      </div>
+      <button class="btn-outline" id="toggleZhBtn" onclick="toggleZhBlur()">👁️ 遮罩中文（自我背誦）</button>
+    </div>
+    <div id="studyContent"></div>
+  </section>
+
+  <!-- TAB 2: VOCAB QUIZ -->
+  <section id="tab-vocab" class="tab-panel">
+    <div class="quiz-controls">
+      <div>
+        <strong>Words for Production 例句實戰（共 34 題，每題 2 分）</strong><br />
+        <small style="color:var(--text-muted);">題號旁顯示中文意義與詞性提示，請選出或填入最適合例句語意的英文單字。答錯會自動存入錯題本！</small>
+      </div>
+      <div class="mode-switch">
+        <button id="vocabModeChoice" class="active" onclick="setTypingMode(false)">選擇題模式</button>
+        <button id="vocabModeType" onclick="setTypingMode(true)">拼字填空模式</button>
+      </div>
+    </div>
+    <div id="vocabQuizList"></div>
+  </section>
+
+  <!-- TAB 3: IDIOMS QUIZ -->
+  <section id="tab-idioms" class="tab-panel">
+    <div class="quiz-controls">
+      <div>
+        <strong>Idioms and Phrases 例句實戰（共 7 題，每題 2 分）</strong><br />
+        <small style="color:var(--text-muted);">涵蓋課本 P.17 全部 7 個片語與每一句例句。答錯會自動存入錯題本！</small>
+      </div>
+      <div class="mode-switch">
+        <button id="idiomModeChoice" class="active" onclick="setTypingMode(false)">選擇題模式</button>
+        <button id="idiomModeType" onclick="setTypingMode(true)">拼字填空模式</button>
+      </div>
+    </div>
+    <div id="idiomsQuizList"></div>
+  </section>
+
+  <!-- TAB 4: GRAMMAR QUIZ -->
+  <section id="tab-grammar" class="tab-panel">
+    <div class="quiz-controls">
+      <div>
+        <strong>課文三大重要句型練習（共 3 大句型 × 各 3 題 ＝ 9 題，每題 2 分）</strong><br />
+        <small style="color:var(--text-muted);">針對本課核心文法與課文高頻句型進行精熟練習。</small>
+      </div>
+    </div>
+    <div id="grammarQuizList"></div>
+  </section>
+
+  <!-- TAB 5: MISTAKE NOTEBOOK -->
+  <section id="tab-mistakes" class="tab-panel">
+    <div class="mistake-banner">
+      <div>
+        <h2 style="margin:0 0 4px; font-size:1.25rem; color:var(--crimson);">📕 我的專屬錯題本</h2>
+        <p style="margin:0; font-size:0.92rem; color:var(--text);">
+          在測驗中答錯的題目會自動收集在這裡。<strong>完成每一題錯題訂正後，即可補回分數並獲得滿分 100 分！</strong>
+        </p>
+      </div>
+      <div style="font-weight:700; font-size:1rem;">
+        待訂正：<span id="mistakePendingNum" style="color:var(--crimson);">0</span> 題 ｜
+        已訂正：<span id="mistakeFixedNum" style="color:var(--holly);">0</span> 題
+      </div>
+    </div>
+    <div id="mistakeList"></div>
+  </section>
+</main>
+
+<!-- CELEBRATION MODAL -->
+<div class="modal-backdrop" id="celebrationModal">
+  <div class="modal-card">
+    <div style="font-size:2.8rem;">🎉🎄🏆</div>
+    <h2 style="margin:6px 0; color:var(--primary);">恭喜達成滿分 100 分！</h2>
+    <p id="certStudentLine" style="font-weight:700; color:#374151; margin:4px 0;"></p>
+    <div class="modal-score">100 / 100</div>
+    <p id="certStatsLine" style="font-size:0.92rem; color:var(--text-muted); margin-bottom:18px;"></p>
+    <div style="background:#f0fdf4; border:1px solid #bbf7d0; padding:12px; border-radius:10px; font-size:0.88rem; color:#166534; margin-bottom:18px;">
+      你已完成 Unit 7《A Christmas Carol》所有單字例句、片語例句、三大句型練習，並將所有錯題訂正完畢！請截圖此畫面回報給老師。
+    </div>
+    <button class="submit-btn" onclick="closeModal()">太棒了，關閉視窗</button>
+  </div>
+</div>
+
+<script>
+  // ========================
+  // 1. STUDY DATA FROM PDF
+  // ========================
+  const STUDY_WORDS = [
+    {
+      num: 1, word: "waste", phonetic: "[west]",
+      entries: [
+        { pos: "n. sing.", zh: "浪費", def: "the act of using something in a careless or unnecessary way", collocation: "a waste of money/time/energy", ex: "Many people believe that it is a waste of time to argue over small things." },
+        { pos: "vt.", zh: "浪費", def: "", collocation: "waste something doing something/on something", ex: "Jack wasted too much time playing video games online. No wonder his test scores dropped so suddenly." },
+        { pos: "adj.", wordForm: "wasteful [ˋwestfəl]", zh: "浪費的", def: "", collocation: "", ex: "Leaving the lights on all night is a wasteful use of electricity.", isDeriv: true }
+      ]
+    },
+    {
+      num: 2, word: "beg", phonetic: "[bɛg]",
+      entries: [
+        { pos: "vi.; vt.", zh: "乞討 (begged | begged | begging)", def: "to ask (someone) for something needed or wanted very much", collocation: "beg (somebody) for something", ex: "In this area, some poor children might beg tourists for a little money to buy food." },
+        { pos: "n. [C]", wordForm: "beggar [ˋbɛgɚ]", zh: "乞丐", def: "", collocation: "", ex: "In some parts of the city, beggars may come up to people to ask for money or food.", isDeriv: true }
+      ]
+    },
+    {
+      num: 3, word: "decoration", phonetic: "[͵dɛkəˋreʃən]",
+      entries: [
+        { pos: "n. [C][U]", zh: "裝飾(品)", def: "something used to make a place or thing look more beautiful or special", collocation: "", ex: "Betty hung a Mickey Mouse key chain on her backpack as a decoration." },
+        { pos: "vt.", wordForm: "decorate [ˋdɛkə͵ret]", zh: "裝飾", def: "", collocation: "decorate something (with something)", ex: "Leo decorated his room with posters of his favorite Marvel comic characters.", isDeriv: true }
+      ]
+    },
+    {
+      num: 4, word: "spirit", phonetic: "[ˋspɪrɪt]",
+      entries: [
+        { pos: "n. [C]", zh: "幽靈", def: "a ghost-like, magical being that has no real body", collocation: "", ex: "People in the village believe that the mountain is protected by good spirits." },
+        { pos: "n. [U]", zh: "(節日、法律等的) 精神，真諦", def: "the real meaning or purpose of something", collocation: "the spirit of Christmas/the law", ex: "The spirit of Christmas is about love, giving, and spending time with family." },
+        { pos: "adj.", wordForm: "spiritual [ˋspɪrɪtʃᴜəl]", zh: "精神(上)的", def: "", collocation: "", ex: "Food meets the needs of your body, while art and knowledge satisfy your spiritual needs.", isDeriv: true }
+      ]
+    },
+    {
+      num: 5, word: "partner", phonetic: "[ˋpɑrtnɚ]",
+      entries: [
+        { pos: "n. [C]", zh: "合夥人，搭檔", def: "one of the people who owns a company or business", collocation: "", ex: "After working in the law firm for 10 years, Jessica finally became a partner in this company and now gets a share of the profits." },
+        { pos: "n. [C]", zh: "伴侶", def: "the person one is married to, living with, or in a relationship with", collocation: "", ex: "When people are asked to bring a plus one to a wedding, most take their partners with them." },
+        { pos: "n. [C]", wordForm: "partnership [ˋpɑrtnɚ͵ʃɪp]", zh: "合作關係", def: "", collocation: "", ex: "A good partnership is built on trust and respect.", isDeriv: true }
+      ]
+    },
+    {
+      num: 6, word: "shock", phonetic: "[ʃɑk]",
+      entries: [
+        { pos: "n. [C]", zh: "震驚 (usu. sing.)", def: "a strong feeling of surprise caused by something unpleasant, or something that causes such feeling", collocation: "come as a shock (to someone)", ex: "The school trip was suddenly canceled, which came as a shock to all the students." },
+        { pos: "vt.", zh: "使震驚", def: "", collocation: "it shocks somebody that . . .", ex: "It shocked me that my favorite bookstore on the street corner shut down last month." }
+      ]
+    },
+    {
+      num: 7, word: "stingy", phonetic: "[ˋstɪndʒɪ]",
+      entries: [
+        { pos: "adj.", zh: "小氣的，吝嗇的 (infml.)", def: "unwilling to spend or give money", collocation: "", ex: "While it's a smart move to save money, being too stingy might push your friends away." }
+      ]
+    },
+    {
+      num: 8, word: "miserable", phonetic: "[ˋmɪzərəbḷ]",
+      entries: [
+        { pos: "adj.", zh: "痛苦的，極其難受的", def: "very unhappy or uncomfortable", collocation: "", ex: "Losing the final game made the whole team feel miserable." }
+      ]
+    },
+    {
+      num: 9, word: "concerned", phonetic: "[kənˋsɝnd]",
+      entries: [
+        { pos: "adj.", zh: "擔心的，感到憂慮的", def: "feeling worried about something", collocation: "be concerned about/for something", ex: "The restaurant owner was concerned about the negative reviews and feared they would affect his business." },
+        { pos: "vt.", wordForm: "concern [kənˋsɝn]", zh: "使擔心，使不安", def: "", collocation: "It concerns someone that . . .", ex: "It concerns me that my friend has not answered any of my calls for several days.", isDeriv: true },
+        { pos: "n. [C][U]", wordForm: "concern [kənˋsɝn]", zh: "擔心，憂慮", def: "", collocation: "express a concern about/over/for someone/something", ex: "Many parents expressed their concerns about the safety of the public playground after a few kids got hurt there.", isDeriv: true }
+      ]
+    },
+    {
+      num: 10, word: "nonsense", phonetic: "[ˋnɑnsɛns]",
+      entries: [
+        { pos: "n. [U]", zh: "無稽之談，胡說八道", def: "ideas or words that are silly, untrue, or meaningless", collocation: "complete/absolute nonsense", ex: "When Jay said he could memorize the whole book in ten minutes, I knew it was complete nonsense." }
+      ]
+    },
+    {
+      num: 11, word: "warmth", phonetic: "[wɔrmθ]",
+      entries: [
+        { pos: "n. [U]", zh: "溫暖", def: "the pleasant feeling or quality of being warm", collocation: "the warmth of something", ex: "After walking in the snow for hours, we sat by the fire and enjoyed the warmth of the flames." }
+      ]
+    },
+    {
+      num: 12, word: "laughter", phonetic: "[ˋlæftɚ]",
+      entries: [
+        { pos: "n. [U]", zh: "笑聲", def: "the sound or act of laughing", collocation: "burst into laughter", ex: "All the children burst into laughter when the clown made a funny face." }
+      ]
+    },
+    {
+      num: 13, word: "provide", phonetic: "[prəˋvaɪd]",
+      entries: [
+        { pos: "vt.", zh: "提供，給予", def: "to give someone something that he or she needs or wants", collocation: "provide something for someone = provide someone with something", ex: "The airline provides three types of meals for passengers, including chicken, beef, and fish." }
+      ]
+    },
+    {
+      num: 14, word: "shoot", phonetic: "[ʃut]",
+      entries: [
+        { pos: "vi.", zh: "快速移動 (shot | shot | shooting)", def: "to move quickly and suddenly in a particular direction", collocation: "", ex: "Kate saw a cat shoot across the road and almost get hit by a taxi." },
+        { pos: "vi.; vt.", zh: "發射，射擊", def: "to fire a gun or an arrow", collocation: "shoot at someone/something", ex: "When the deer suddenly ran out from behind the trees in the woods, the hunter quickly shot at it." },
+        { pos: "n. [C]", wordForm: "shoot [ʃut]", zh: "系列拍攝", def: "", collocation: "a fashion/photo shoot", ex: "The K-pop idol wore casual but trendy clothes during a fashion shoot for a famous magazine." }
+      ]
+    },
+    {
+      num: 15, word: "fade", phonetic: "[fed]",
+      entries: [
+        { pos: "vi.", zh: "(逐漸) 消失，消退", def: "to gradually lose strength or importance", collocation: "", ex: "Over the years, the once-popular fashion trend has faded from the runways and street fashion looks." },
+        { pos: "vi.", zh: "褪色", def: "to gradually lose color or brightness", collocation: "", ex: "The bright red curtains began to fade after months of sunlight streaming through the windows onto them." }
+      ]
+    },
+    {
+      num: 16, word: "awful", phonetic: "[ˋɔfḷ]",
+      entries: [
+        { pos: "adj.", zh: "糟糕的", def: "very bad or unpleasant", collocation: "", ex: "The weather was so awful that we had to cancel our beach party." }
+      ]
+    },
+    {
+      num: 17, word: "urge", phonetic: "[ɝdʒ]",
+      entries: [
+        { pos: "vt.", zh: "力勸", def: "to strongly advise someone to do something", collocation: "urge someone to do something", ex: "The organization urges world leaders to take action to fight global warming." },
+        { pos: "n. [C]", wordForm: "urge [ɝdʒ]", zh: "慾望，衝動", def: "", collocation: "a sudden/an uncontrollable urge", ex: "After Kevin watched the travel video, he had a sudden urge to travel abroad." }
+      ]
+    },
+    {
+      num: 18, word: "instead", phonetic: "[ɪnˋstɛd]",
+      entries: [
+        { pos: "adv.", zh: "作為替代，反而", def: "used to say that someone or something is used or done in the place of another", collocation: "", ex: "Michelle didn't answer my questions. Instead, she changed the subject and talked about something completely different." }
+      ]
+    },
+    {
+      num: 19, word: "willing", phonetic: "[ˋwɪlɪŋ]",
+      entries: [
+        { pos: "adj.", zh: "情願的，樂意的", def: "glad and prepared to do something", collocation: "be willing to do something", ex: "I was afraid that Eason would turn me down, but he was perfectly willing to lend me a hand." }
+      ]
+    }
+  ];
+
+  const STUDY_IDIOMS = [
+    { num: 1, phrase: "before one’s (very) eyes", zh: "在眼前發生，親眼看到", def: "happening right in front of someone", ex: "The children were very surprised when the magician made the rabbit disappear right before their eyes." },
+    { num: 2, phrase: "put someone/something first", zh: "認為…是最重要的，優先考慮…", def: "to think of or treat someone or something as the most important", ex: "As the captain, Ian knows that he should put the team’s needs first instead of focusing only on himself." },
+    { num: 3, phrase: "change one’s ways", zh: "改過自新", def: "(of someone) to start behaving better", ex: "Tom realized he needed to change his ways if he ever wished to make friends." },
+    { num: 4, phrase: "nothing but", zh: "僅僅，只有", def: "only", ex: "The businessperson only cares about money and talks about nothing but making more money." },
+    { num: 5, phrase: "in a flash", zh: "轉眼間，一瞬間", def: "very quickly and suddenly", ex: "It had been sunny just a moment ago, but in a flash, dark clouds covered the sky and heavy rain began to fall." },
+    { num: 6, phrase: "be about to do something", zh: "即將要做某事", def: "to be going to do something very soon", ex: "Just as I was about to call Cindy to tell her the news, she called me first." },
+    { num: 7, phrase: "take one’s place", zh: "取代某人的位置或角色，取代某物", def: "to take the role of another person or to be used instead of another thing", ex: "The old bridge was destroyed by the storm, and a stronger one was built to take its place." }
+  ];
+
+  const GRAMMAR_PATTERNS = [
+    {
+      id: "g1",
+      title: "句型一：過去完成式（課本 P.18–19 核心句型）",
+      formula: "S + had + p.p. (過去分詞)",
+      desc: "用於說明「過去某個時間點之前」已經發生或完成的事件，可表達持續直到過去某時點的動作，或強調兩件過去事件的先後順序（先發生用過去完成式 had + p.p.，後發生用過去簡單式）。",
+      examples: [
+        "As Marley had warned, a figure soon appeared . . .",
+        ". . . for his stinginess had made the family’s life hard.",
+        "A new Scrooge had already taken his place.",
+        "By the end of last year, we had reached hundreds of families."
+      ]
+    },
+    {
+      id: "g2",
+      title: "句型二：關係代名詞子句（課文 P.3–6 高頻句型）",
+      formula: "先行詞 + who / that + V . . .",
+      desc: "用來修飾前面的名詞（先行詞）。當先行詞是人時，主格關係代名詞常用 who（非限定用法逗號後不可用 that）；若先行詞是事物或一般限定修飾，可用 that 或 which。",
+      examples: [
+        "A spirit that looked just like his old business partner Marley appeared right before his eyes.",
+        "Back then, he was a boy who enjoyed the joys of Christmas.",
+        "Tiny Tim, who might not live to see his next Christmas, raised his cup . . ."
+      ]
+    },
+    {
+      id: "g3",
+      title: "句型三：花費／浪費時間或金錢做某事（課文 P.4, P.6 & P.12 句型）",
+      formula: "S + spend / waste + 時間或金錢 + (in) V-ing",
+      desc: "表示某人「花費」或「浪費」時間、金錢或精力去做某事，後接動詞時必須使用動名詞 (V-ing)，不可接不定詞 (to V)。",
+      examples: [
+        "Later, he became a young man who spent most of his time working.",
+        "I’ve spent my life collecting earthly treasures but will die alone, lonely, and unloved!",
+        "Jack wasted too much time playing video games online."
+      ]
+    }
+  ];
+
+  // ========================
+  // 2. QUIZ QUESTIONS (50 TOTAL)
+  // ========================
+  const QUESTIONS = [
+    // --- PART 1: WORDS FOR PRODUCTION (34 QUESTIONS) ---
+    { id: "v1", cat: "vocab", tag: "第 1 題｜浪費 (n.)", prompt: "Many people believe that it is a ______ of time to argue over small things.", answer: "waste", options: ["waste", "wasteful", "beg", "shock"], full: "Many people believe that it is a waste of time to argue over small things.", exp: "a waste of time/money/energy 表示「浪費時間／金錢／精力」，此處需用名詞 waste。" },
+    { id: "v2", cat: "vocab", tag: "第 2 題｜浪費 (vt.)", prompt: "Jack ______ too much time playing video games online. No wonder his test scores dropped so suddenly.", answer: "wasted", options: ["waste", "wasted", "wasteful", "provided"], full: "Jack wasted too much time playing video games online. No wonder his test scores dropped so suddenly.", exp: "由後句 dropped 可知為過去式，waste something doing something 表示「浪費…做某事」。" },
+    { id: "v3", cat: "vocab", tag: "第 3 題｜浪費的 (adj.)", prompt: "Leaving the lights on all night is a ______ use of electricity.", answer: "wasteful", options: ["waste", "wasteful", "stingy", "awful"], full: "Leaving the lights on all night is a wasteful use of electricity.", exp: "修飾名詞 use 需用形容詞 wasteful（浪費的）。" },
+    { id: "v4", cat: "vocab", tag: "第 4 題｜乞討 (vi./vt.)", prompt: "In this area, some poor children might ______ tourists for a little money to buy food.", answer: "beg", options: ["beg", "beggar", "urge", "provide"], full: "In this area, some poor children might beg tourists for a little money to buy food.", exp: "助動詞 might 後接原形動詞，beg (somebody) for something 表示「向某人乞討某物」。" },
+    { id: "v5", cat: "vocab", tag: "第 5 題｜乞丐 (n.)", prompt: "In some parts of the city, ______ may come up to people to ask for money or food.", answer: "beggars", options: ["beg", "beggars", "partners", "spirits"], full: "In some parts of the city, beggars may come up to people to ask for money or food.", exp: "句首缺名詞主詞「乞丐」，且前面沒有冠詞 a，需用複數名詞 beggars。" },
+    { id: "v6", cat: "vocab", tag: "第 6 題｜裝飾(品) (n.)", prompt: "Betty hung a Mickey Mouse key chain on her backpack as a ______.", answer: "decoration", options: ["decorate", "decoration", "nonsense", "warmth"], full: "Betty hung a Mickey Mouse key chain on her backpack as a decoration.", exp: "冠詞 a 後面接可數單數名詞 decoration（裝飾品）。" },
+    { id: "v7", cat: "vocab", tag: "第 7 題｜裝飾 (vt.)", prompt: "Leo ______ his room with posters of his favorite Marvel comic characters.", answer: "decorated", options: ["decoration", "decorated", "faded", "shocked"], full: "Leo decorated his room with posters of his favorite Marvel comic characters.", exp: "decorate something with something 表示「用…裝飾某物」，此處用過去式 decorated。" },
+    { id: "v8", cat: "vocab", tag: "第 8 題｜幽靈 (n.)", prompt: "People in the village believe that the mountain is protected by good ______.", answer: "spirits", options: ["spirits", "spiritual", "partners", "concerns"], full: "People in the village believe that the mountain is protected by good spirits.", exp: "形容詞 good 後面需要名詞，「幽靈／精靈」為可數名詞，此處泛指用複數 spirits。" },
+    { id: "v9", cat: "vocab", tag: "第 9 題｜(節日等的) 精神，真諦 (n.)", prompt: "The ______ of Christmas is about love, giving, and spending time with family.", answer: "spirit", options: ["spiritual", "spirit", "warmth", "laughter"], full: "The spirit of Christmas is about love, giving, and spending time with family.", exp: "the spirit of Christmas 表示「耶誕節的精神／真諦」。" },
+    { id: "v10", cat: "vocab", tag: "第 10 題｜精神(上)的 (adj.)", prompt: "Food meets the needs of your body, while art and knowledge satisfy your ______ needs.", answer: "spiritual", options: ["spirit", "spiritual", "miserable", "stingy"], full: "Food meets the needs of your body, while art and knowledge satisfy your spiritual needs.", exp: "修飾名詞 needs 需用形容詞 spiritual（精神上的）。" },
+    { id: "v11", cat: "vocab", tag: "第 11 題｜合夥人，搭檔 (n.)", prompt: "After working in the law firm for 10 years, Jessica finally became a ______ in this company and now gets a share of the profits.", answer: "partner", options: ["partner", "partnership", "beggar", "spirit"], full: "After working in the law firm for 10 years, Jessica finally became a partner in this company and now gets a share of the profits.", exp: "「公司合夥人」為可數名詞 partner。" },
+    { id: "v12", cat: "vocab", tag: "第 12 題｜伴侶 (n.)", prompt: "When people are asked to bring a plus one to a wedding, most take their ______ with them.", answer: "partners", options: ["partnership", "partners", "decorations", "concerns"], full: "When people are asked to bring a plus one to a wedding, most take their partners with them.", exp: "主詞為複數 people / most，帶「他們的伴侶」需用複數 partners。" },
+    { id: "v13", cat: "vocab", tag: "第 13 題｜合作關係 (n.)", prompt: "A good ______ is built on trust and respect.", answer: "partnership", options: ["partner", "partnership", "nonsense", "laughter"], full: "A good partnership is built on trust and respect.", exp: "「合作關係」是建立在信任與尊重上，需用 partnership。" },
+    { id: "v14", cat: "vocab", tag: "第 14 題｜震驚 (n.)", prompt: "The school trip was suddenly canceled, which came as a ______ to all the students.", answer: "shock", options: ["shock", "shocked", "urge", "waste"], full: "The school trip was suddenly canceled, which came as a shock to all the students.", exp: "come as a shock (to someone) 為固定搭配，表示「讓某人感到震驚」。" },
+    { id: "v15", cat: "vocab", tag: "第 15 題｜使震驚 (vt.)", prompt: "It ______ me that my favorite bookstore on the street corner shut down last month.", answer: "shocked", options: ["shock", "shocked", "concerned", "urged"], full: "It shocked me that my favorite bookstore on the street corner shut down last month.", exp: "It shocks/shocked somebody that . . . 表示「某事讓某人震驚」，由 last month 可知用過去式 shocked。" },
+    { id: "v16", cat: "vocab", tag: "第 16 題｜小氣的，吝嗇的 (adj.)", prompt: "While it’s a smart move to save money, being too ______ might push your friends away.", answer: "stingy", options: ["stingy", "willing", "awful", "spiritual"], full: "While it’s a smart move to save money, being too stingy might push your friends away.", exp: "前句提到存錢是聰明之舉，但太「小氣／吝嗇」(stingy) 會把朋友推開。" },
+    { id: "v17", cat: "vocab", tag: "第 17 題｜痛苦的，極其難受的 (adj.)", prompt: "Losing the final game made the whole team feel ______.", answer: "miserable", options: ["willing", "miserable", "concerned", "wasteful"], full: "Losing the final game made the whole team feel miserable.", exp: "輸掉決賽讓全隊感到「痛苦難受」(miserable)。" },
+    { id: "v18", cat: "vocab", tag: "第 18 題｜擔心的，感到憂慮的 (adj.)", prompt: "The restaurant owner was ______ about the negative reviews and feared they would affect his business.", answer: "concerned", options: ["concern", "concerned", "willing", "miserable"], full: "The restaurant owner was concerned about the negative reviews and feared they would affect his business.", exp: "be concerned about something 表示「對…感到擔心／憂慮」。" },
+    { id: "v19", cat: "vocab", tag: "第 19 題｜使擔心，使不安 (vt.)", prompt: "It ______ me that my friend has not answered any of my calls for several days.", answer: "concerns", options: ["concerns", "concerned", "shocks", "urges"], full: "It concerns me that my friend has not answered any of my calls for several days.", exp: "It concerns someone that . . . 表示「某事讓某人感到擔憂」，搭配現在完成式 has not answered，此處用第三人稱單數現在式 concerns。" },
+    { id: "v20", cat: "vocab", tag: "第 20 題｜擔心，憂慮 (n.)", prompt: "Many parents expressed their ______ about the safety of the public playground after a few kids got hurt there.", answer: "concerns", options: ["concerned", "concerns", "shocks", "spirits"], full: "Many parents expressed their concerns about the safety of the public playground after a few kids got hurt there.", exp: "express concerns about something 表示「表達對…的擔憂」，their 後接名詞 concerns。" },
+    { id: "v21", cat: "vocab", tag: "第 21 題｜無稽之談，胡說八道 (n.)", prompt: "When Jay said he could memorize the whole book in ten minutes, I knew it was complete ______.", answer: "nonsense", options: ["nonsense", "warmth", "laughter", "partnership"], full: "When Jay said he could memorize the whole book in ten minutes, I knew it was complete nonsense.", exp: "complete/absolute nonsense 表示「完全是無稽之談／胡說八道」。" },
+    { id: "v22", cat: "vocab", tag: "第 22 題｜溫暖 (n.)", prompt: "After walking in the snow for hours, we sat by the fire and enjoyed the ______ of the flames.", answer: "warmth", options: ["laughter", "warmth", "spirit", "nonsense"], full: "After walking in the snow for hours, we sat by the fire and enjoyed the warmth of the flames.", exp: "the warmth of something 表示「…的溫暖」。" },
+    { id: "v23", cat: "vocab", tag: "第 23 題｜笑聲 (n.)", prompt: "All the children burst into ______ when the clown made a funny face.", answer: "laughter", options: ["warmth", "shock", "laughter", "urge"], full: "All the children burst into laughter when the clown made a funny face.", exp: "burst into laughter 為固定片語，表示「突然大笑起來」。" },
+    { id: "v24", cat: "vocab", tag: "第 24 題｜提供，給予 (vt.)", prompt: "The airline ______ three types of meals for passengers, including chicken, beef, and fish.", answer: "provides", options: ["provides", "urges", "decorates", "fades"], full: "The airline provides three types of meals for passengers, including chicken, beef, and fish.", exp: "provide something for someone 表示「提供某物給某人」，主詞 The airline 為單數，動詞用 provides。" },
+    { id: "v25", cat: "vocab", tag: "第 25 題｜快速移動 (vi.)", prompt: "Kate saw a cat ______ across the road and almost get hit by a taxi.", answer: "shoot", options: ["shoot", "fade", "beg", "shock"], full: "Kate saw a cat shoot across the road and almost get hit by a taxi.", exp: "感官動詞 saw + O + 原形動詞，shoot 在此意為「快速移動／衝過」。" },
+    { id: "v26", cat: "vocab", tag: "第 26 題｜發射，射擊 (vi./vt.)", prompt: "When the deer suddenly ran out from behind the trees in the woods, the hunter quickly ______ at it.", answer: "shot", options: ["shoot", "shot", "faded", "begged"], full: "When the deer suddenly ran out from behind the trees in the woods, the hunter quickly shot at it.", exp: "shoot at someone/something 表示「朝…射擊」，前句為過去式 ran，故用過去式 shot。" },
+    { id: "v27", cat: "vocab", tag: "第 27 題｜系列拍攝 (n.)", prompt: "The K-pop idol wore casual but trendy clothes during a fashion ______ for a famous magazine.", answer: "shoot", options: ["shock", "shoot", "spirit", "urge"], full: "The K-pop idol wore casual but trendy clothes during a fashion shoot for a famous magazine.", exp: "a fashion/photo shoot 表示「時尚／平面系列拍攝」。" },
+    { id: "v28", cat: "vocab", tag: "第 28 題｜(逐漸) 消失，消退 (vi.)", prompt: "Over the years, the once-popular fashion trend has ______ from the runways and street fashion looks.", answer: "faded", options: ["faded", "shot", "urged", "wasted"], full: "Over the years, the once-popular fashion trend has faded from the runways and street fashion looks.", exp: "has + 過去分詞構成現在完成式，fade 表示「逐漸消失、消退」。" },
+    { id: "v29", cat: "vocab", tag: "第 29 題｜褪色 (vi.)", prompt: "The bright red curtains began to ______ after months of sunlight streaming through the windows onto them.", answer: "fade", options: ["shoot", "fade", "decorate", "provide"], full: "The bright red curtains began to fade after months of sunlight streaming through the windows onto them.", exp: "began to 後接原形動詞，fade 在此指顏色「褪色」。" },
+    { id: "v30", cat: "vocab", tag: "第 30 題｜糟糕的 (adj.)", prompt: "The weather was so ______ that we had to cancel our beach party.", answer: "awful", options: ["awful", "willing", "stingy", "wasteful"], full: "The weather was so awful that we had to cancel our beach party.", exp: "天氣非常「糟糕」(awful)，所以必須取消海灘派對。" },
+    { id: "v31", cat: "vocab", tag: "第 31 題｜力勸 (vt.)", prompt: "The organization ______ world leaders to take action to fight global warming.", answer: "urges", options: ["provides", "concerns", "urges", "fades"], full: "The organization urges world leaders to take action to fight global warming.", exp: "urge someone to do something 表示「力勸某人做某事」，主詞為單數 The organization，故用 urges。" },
+    { id: "v32", cat: "vocab", tag: "第 32 題｜慾望，衝動 (n.)", prompt: "After Kevin watched the travel video, he had a sudden ______ to travel abroad.", answer: "urge", options: ["shock", "waste", "spirit", "urge"], full: "After Kevin watched the travel video, he had a sudden urge to travel abroad.", exp: "a sudden urge (to do something) 表示「突然有一股想做…的衝動」。" },
+    { id: "v33", cat: "vocab", tag: "第 33 題｜作為替代，反而 (adv.)", prompt: "Michelle didn’t answer my questions. ______, she changed the subject and talked about something completely different.", answer: "Instead", options: ["Instead", "Awful", "Willing", "Miserable"], full: "Michelle didn’t answer my questions. Instead, she changed the subject and talked about something completely different.", exp: "副詞 Instead 置於句首修飾全句，表示「反而／取而代之」。" },
+    { id: "v34", cat: "vocab", tag: "第 34 題｜情願的，樂意的 (adj.)", prompt: "I was afraid that Eason would turn me down, but he was perfectly ______ to lend me a hand.", answer: "willing", options: ["stingy", "awful", "willing", "miserable"], full: "I was afraid that Eason would turn me down, but he was perfectly willing to lend me a hand.", exp: "be willing to do something 表示「情願／樂意做某事」。" },
+
+    // --- PART 2: IDIOMS AND PHRASES (7 QUESTIONS) ---
+    { id: "i1", cat: "idioms", tag: "1. before one’s (very) eyes", prompt: "The children were very surprised when the magician made the rabbit disappear right ______.", answer: "before their eyes", options: ["before their eyes", "in a flash", "nothing but", "take its place"], full: "The children were very surprised when the magician made the rabbit disappear right before their eyes.", exp: "before one’s (very) eyes 意為「在某人眼前發生，親眼看到」。" },
+    { id: "i2", cat: "idioms", tag: "2. put someone/something first", prompt: "As the captain, Ian knows that he should ______ instead of focusing only on himself.", answer: "put the team’s needs first", options: ["change his ways", "put the team’s needs first", "take its place", "be about to help"], full: "As the captain, Ian knows that he should put the team’s needs first instead of focusing only on himself.", exp: "put someone/something first 意為「優先考慮…，認為…是最重要的」。" },
+    { id: "i3", cat: "idioms", tag: "3. change one’s ways", prompt: "Tom realized he needed to ______ if he ever wished to make friends.", answer: "change his ways", options: ["put himself first", "take its place", "change his ways", "disappear in a flash"], full: "Tom realized he needed to change his ways if he ever wished to make friends.", exp: "change one’s ways 意為「改過自新」，主詞 Tom 為男性故用 his。" },
+    { id: "i4", cat: "idioms", tag: "4. nothing but", prompt: "The businessperson only cares about money and talks about ______ making more money.", answer: "nothing but", options: ["in a flash", "nothing but", "before his eyes", "instead of"], full: "The businessperson only cares about money and talks about nothing but making more money.", exp: "nothing but 意為「僅僅，只有」（= only）。" },
+    { id: "i5", cat: "idioms", tag: "5. in a flash", prompt: "It had been sunny just a moment ago, but ______, dark clouds covered the sky and heavy rain began to fall.", answer: "in a flash", options: ["before their eyes", "nothing but", "in a flash", "about to"], full: "It had been sunny just a moment ago, but in a flash, dark clouds covered the sky and heavy rain began to fall.", exp: "in a flash 意為「轉眼間，一瞬間」。" },
+    { id: "i6", cat: "idioms", tag: "6. be about to do something", prompt: "Just as I ______ call Cindy to tell her the news, she called me first.", answer: "was about to", options: ["was about to", "changed my ways to", "put first to", "took place to"], full: "Just as I was about to call Cindy to tell her the news, she called me first.", exp: "be about to do something 意為「即將要做某事」，搭配後句過去式 called，故用 was about to。" },
+    { id: "i7", cat: "idioms", tag: "7. take one’s place", prompt: "The old bridge was destroyed by the storm, and a stronger one was built to ______.", answer: "take its place", options: ["change its ways", "put it first", "see it in a flash", "take its place"], full: "The old bridge was destroyed by the storm, and a stronger one was built to take its place.", exp: "take one’s place 意為「取代某物／某人的位置」，取代舊橋故用 its。" },
+
+    // --- PART 3: 3 SENTENCE PATTERNS (9 QUESTIONS: 3 PER PATTERN) ---
+    { id: "g1_1", cat: "grammar", group: "g1", tag: "句型一：過去完成式 (1/3)", prompt: "I ______ countless practice exercises before I took the senior high school entrance exam.", answer: "had done", options: ["do", "did", "had done", "have done"], full: "I had done countless practice exercises before I took the senior high school entrance exam.", exp: "課本 P.19 練習題：做練習題發生在「參加高中入學考試 (took)」之前，強調過去事件的先後順序，先發生者用過去完成式 had done。" },
+    { id: "g1_2", cat: "grammar", group: "g1", tag: "句型一：過去完成式 (2/3)", prompt: "Alice ______ more than fifty hours at the nursing home before it was the end of November.", answer: "had volunteered", options: ["volunteers", "had volunteered", "has volunteered", "was volunteering"], full: "Alice had volunteered more than fifty hours at the nursing home before it was the end of November.", exp: "課本 P.19 練習題：在過去某時間點（11月底 was）之前持續累積的動作，使用過去完成式 had volunteered。" },
+    { id: "g1_3", cat: "grammar", group: "g1", tag: "句型一：過去完成式 (3/3)", prompt: "Chris went to the shop last week, but the clerk told him that someone ______ the last scarf the day before.", answer: "had bought", options: ["buys", "has bought", "would buy", "had bought"], full: "Chris went to the shop last week, but the clerk told him that someone had bought the last scarf the day before.", exp: "課本 P.20 練習題：「有人買走最後一條圍巾」發生在「店員告訴他 (told)」之前，因此使用過去完成式 had bought。" },
+
+    { id: "g2_1", cat: "grammar", group: "g2", tag: "句型二：關係代名詞 (1/3)", prompt: "A spirit ______ looked just like Scrooge’s old business partner Marley appeared right before his eyes.", answer: "that", options: ["that", "what", "whom", "whose"], full: "A spirit that looked just like Scrooge’s old business partner Marley appeared right before his eyes.", exp: "課本 P.3 原句：先行詞為 A spirit，子句缺主詞，可用關係代名詞 that（或 who）引導形容詞子句；what 不作關代，whom 為受格，whose 為所有格。" },
+    { id: "g2_2", cat: "grammar", group: "g2", tag: "句型二：關係代名詞 (2/3)", prompt: "Later, Scrooge became a young man ______ spent most of his time working.", answer: "who", options: ["which", "who", "whom", "what"], full: "Later, Scrooge became a young man who spent most of his time working.", exp: "課本 P.4 原句：先行詞為人 (a young man)，子句缺主詞，故用主格關係代名詞 who。" },
+    { id: "g2_3", cat: "grammar", group: "g2", tag: "句型二：關係代名詞 (3/3)", prompt: "Tiny Tim, ______ might not live to see his next Christmas, raised his cup and said, “God bless us, every one!”", answer: "who", options: ["that", "whom", "which", "who"], full: "Tiny Tim, who might not live to see his next Christmas, raised his cup and said, “God bless us, every one!”", exp: "課本 P.5 原句：先行詞為人名 Tiny Tim，且為逗號隔開的非限定用法（不可用 that），子句缺主詞，故必須選用 who。" },
+
+    { id: "g3_1", cat: "grammar", group: "g3", tag: "句型三：spend/waste + 時間 + V-ing (1/3)", prompt: "As a young man, Scrooge spent most of his time ______ instead of enjoying Christmas.", answer: "working", options: ["work", "to work", "working", "worked"], full: "As a young man, Scrooge spent most of his time working instead of enjoying Christmas.", exp: "課本 P.4 句型：spend + 時間 + V-ing（花費時間做某事），故選動名詞 working。" },
+    { id: "g3_2", cat: "grammar", group: "g3", tag: "句型三：spend/waste + 時間 + V-ing (2/3)", prompt: "Scrooge cried that he had spent his life ______ earthly treasures, yet he would die alone and unloved.", answer: "collecting", options: ["collect", "collecting", "to collect", "collected"], full: "Scrooge cried that he had spent his life collecting earthly treasures, yet he would die alone and unloved.", exp: "課本 P.6 句型：spend one’s life + V-ing（一生都在做某事），故選 collecting。" },
+    { id: "g3_3", cat: "grammar", group: "g3", tag: "句型三：spend/waste + 時間 + V-ing (3/3)", prompt: "Jack wasted too much time ______ video games online, so his test scores dropped suddenly.", answer: "playing", options: ["play", "to play", "played", "playing"], full: "Jack wasted too much time playing video games online, so his test scores dropped suddenly.", exp: "課本 P.12 句型：waste + 時間 + V-ing（浪費時間做某事），故選 playing。" }
+  ];
+
+  // ========================
+  // 3. STATE MANAGEMENT
+  // ========================
+  const STORAGE_KEY = "christmas_carol_unit7_state_v1";
+  let state = {
+    studentName: "",
+    answers: {},       // { id: 'correct' | 'wrong' | 'corrected' }
+    firstAttempt: {},  // { id: 'correct' | 'wrong' }
+    chosenOpt: {},     // { id: string }
+    typingMode: false,
+    studySub: "words",
+    hideZh: false,
+    celebrated: false
+  };
+
+  function loadState() {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        state = { ...state, ...parsed };
+      }
+    } catch (e) {}
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) {}
+  }
+
+  // ========================
+  // 4. SPEECH SYNTHESIS (TTS)
+  // ========================
+  function speak(text) {
+    if (!("speechSynthesis" in window)) {
+      alert("您的瀏覽器不支援語音朗讀功能。");
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = "en-US";
+    utter.rate = 0.92;
+    window.speechSynthesis.speak(utter);
+  }
+
+  function escHtml(str) {
+    return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  function escJs(str) {
+    return str.replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+  }
+
+  // ========================
+  // 5. RENDER STUDY HUB
+  // ========================
+  function switchStudySub(sub, btn) {
+    state.studySub = sub;
+    document.querySelectorAll(".sub-btn").forEach(b => b.classList.remove("active"));
+    if (btn) btn.classList.add("active");
+    renderStudyHub();
+  }
+
+  function toggleZhBlur() {
+    state.hideZh = !state.hideZh;
+    const btn = document.getElementById("toggleZhBtn");
+    btn.textContent = state.hideZh ? "👁️ 顯示中文解釋" : "👁️ 遮罩中文（自我背誦）";
+    renderStudyHub();
+  }
+
+  function renderStudyHub() {
+    const container = document.getElementById("studyContent");
+    container.className = state.hideZh ? "hide-zh" : "";
+
+    if (state.studySub === "words") {
+      container.innerHTML = STUDY_WORDS.map(w => `
+        <div class="card">
+          <div class="word-header">
+            <div class="word-title">
+              <span>${w.num}. ${escHtml(w.word)}</span>
+              <span class="phonetic">${escHtml(w.phonetic)}</span>
+            </div>
+            <button class="speak-btn" onclick="speak('${escJs(w.word)}')">🔊 唸單字</button>
+          </div>
+          ${w.entries.map(e => `
+            <div class="entry-block ${e.isDeriv ? 'derivative' : ''}">
+              <div>
+                ${e.wordForm ? `<strong style="color:var(--primary); margin-right:6px;">${escHtml(e.wordForm)}</strong>` : ""}
+                <span class="pos-tag">${escHtml(e.pos)}</span>
+                <span class="zh-text" style="font-weight:700;">${escHtml(e.zh)}</span>
+                ${e.def ? `<span style="color:var(--text-muted); font-size:0.88rem; margin-left:6px;">(${escHtml(e.def)})</span>` : ""}
+              </div>
+              ${e.collocation ? `<div class="collocation">📌 ${escHtml(e.collocation)}</div>` : ""}
+              <div class="example-row">
+                <span>• ${escHtml(e.ex)}</span>
+                <button class="speak-btn" onclick="speak('${escJs(e.ex)}')">🔊 例句</button>
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      `).join("");
+    } else if (state.studySub === "idioms") {
+      container.innerHTML = STUDY_IDIOMS.map(item => `
+        <div class="card">
+          <div class="word-header">
+            <div class="word-title">
+              <span>${item.num}. ${escHtml(item.phrase)}</span>
+            </div>
+            <button class="speak-btn" onclick="speak('${escJs(item.phrase)}')">🔊 唸片語</button>
+          </div>
+          <div class="entry-block">
+            <div>
+              <span class="pos-tag">Idiom</span>
+              <span class="zh-text" style="font-weight:700;">${escHtml(item.zh)}</span>
+              <span style="color:var(--text-muted); font-size:0.88rem; margin-left:6px;">(${escHtml(item.def)})</span>
+            </div>
+            <div class="example-row">
+              <span>• ${escHtml(item.ex)}</span>
+              <button class="speak-btn" onclick="speak('${escJs(item.ex)}')">🔊 例句</button>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    } else {
+      container.innerHTML = GRAMMAR_PATTERNS.map(g => `
+        <div class="card">
+          <h3 style="margin:0 0 8px; color:var(--primary);">${escHtml(g.title)}</h3>
+          <div class="grammar-formula">${escHtml(g.formula)}</div>
+          <p style="margin:4px 0 12px;">${escHtml(g.desc)}</p>
+          ${g.examples.map(ex => `
+            <div class="entry-block">
+              <div class="example-row" style="margin-top:0;">
+                <span>• ${escHtml(ex)}</span>
+                <button class="speak-btn" onclick="speak('${escJs(ex)}')">🔊 朗讀</button>
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      `).join("");
+    }
+  }
+
+  // ========================
+  // 6. QUIZ RENDER & LOGIC
+  // ========================
+  function setTypingMode(isTyping) {
+    state.typingMode = isTyping;
+    saveState();
+    document.getElementById("vocabModeChoice").classList.toggle("active", !isTyping);
+    document.getElementById("vocabModeType").classList.toggle("active", isTyping);
+    document.getElementById("idiomModeChoice").classList.toggle("active", !isTyping);
+    document.getElementById("idiomModeType").classList.toggle("active", isTyping);
+    renderAllQuizzes();
+  }
+
+  function renderQuestionCard(q, inMistakeMode = false) {
+    const status = state.answers[q.id]; // undefined | 'correct' | 'wrong' | 'corrected'
+    const chosen = state.chosenOpt[q.id];
+    const isAnswered = Boolean(status);
+    const isLocked = inMistakeMode ? (status === "corrected") : isAnswered;
+
+    const statusBadge =
+      status === "correct" ? `<span class="q-status-badge correct">✓ 答對 (+2分)</span>` :
+      status === "corrected" ? `<span class="q-status-badge corrected">✨ 已訂正 (+2分)</span>` :
+      status === "wrong" ? `<span class="q-status-badge wrong">✗ 答錯（已收錄錯題本）</span>` : "";
+
+    const promptHtml = escHtml(q.prompt).replace("______", `<span class="blank-highlight">${isLocked ? escHtml(q.answer) : "______"}</span>`);
+
+    const useTyping = state.typingMode && q.cat !== "grammar";
+
+    let interactiveHtml = "";
+    if (useTyping && !isLocked) {
+      const inputId = `${inMistakeMode ? "m_" : ""}inp_${q.id}`;
+      const hintWord = q.answer.split(" ").map(w => w[0] + "_".repeat(Math.max(0, w.length - 1))).join(" ");
+      interactiveHtml = `
+        <div class="typing-row">
+          <input type="text" class="typing-input" id="${inputId}" placeholder="請輸入正確單字或片語（提示：${escHtml(hintWord)}）"
+            onkeydown="if(event.key==='Enter'){submitTyping('${q.id}', '${inputId}', ${inMistakeMode})}" />
+          <button class="submit-btn" onclick="submitTyping('${q.id}', '${inputId}', ${inMistakeMode})">送出答案</button>
+        </div>
+      `;
+    } else {
+      const letters = ["A", "B", "C", "D"];
+      interactiveHtml = `
+        <div class="options-grid">
+          ${q.options.map((opt, idx) => {
+            let cls = "";
+            if (isLocked) {
+              if (opt === q.answer) cls = "picked-correct";
+              else if (chosen === opt && status === "wrong") cls = "picked-wrong";
+            } else if (inMistakeMode && chosen === opt && status === "wrong") {
+              cls = "picked-wrong";
+            }
+            return `
+              <button class="opt-btn ${cls}" ${isLocked ? "disabled" : ""}
+                onclick="submitOption('${q.id}', '${escJs(opt)}', ${inMistakeMode})">
+                <strong>(${letters[idx]})</strong> <span>${escHtml(opt)}</span>
+              </button>
+            `;
+          }).join("")}
+        </div>
+      `;
+    }
+
+    let feedbackHtml = "";
+    if (isLocked || (inMistakeMode && status === "wrong")) {
+      if (inMistakeMode && status === "wrong") {
+        feedbackHtml = `
+          <div class="feedback-box" style="border-color:#fca5a5; background:#fff;">
+            <strong style="color:var(--crimson);">💡 訂正提示：</strong> ${escHtml(q.exp)}
+            <div style="margin-top:4px; color:var(--text-muted); font-size:0.84rem;">請點選或輸入正確答案來完成訂正！</div>
+          </div>
+        `;
+      } else {
+        feedbackHtml = `
+          <div class="feedback-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+              <div>
+                <strong>正確答案：</strong><span style="color:var(--holly); font-weight:700;">${escHtml(q.answer)}</span>
+              </div>
+              <button class="speak-btn" onclick="speak('${escJs(q.full)}')">🔊 聽完整例句</button>
+            </div>
+            <div style="margin-top:6px; color:#374151;">📝 解析：${escHtml(q.exp)}</div>
+          </div>
+        `;
+      }
+    }
+
+    return `
+      <div class="q-card ${status ? 'status-' + status : ''}" id="card_${inMistakeMode ? 'm_' : ''}${q.id}">
+        <div class="q-meta">
+          <span class="q-tag">${escHtml(q.tag)}</span>
+          ${statusBadge}
+        </div>
+        <div class="q-prompt">${promptHtml}</div>
+        ${interactiveHtml}
+        ${feedbackHtml}
+      </div>
+    `;
+  }
+
+  function submitOption(qId, opt, inMistakeMode) {
+    const q = QUESTIONS.find(x => x.id === qId);
+    if (!q) return;
+    handleAttempt(q, opt === q.answer, opt, inMistakeMode);
+  }
+
+  function submitTyping(qId, inputId, inMistakeMode) {
+    const q = QUESTIONS.find(x => x.id === qId);
+    const inp = document.getElementById(inputId);
+    if (!q || !inp) return;
+    const val = inp.value.trim();
+    if (!val) {
+      inp.focus();
+      return;
+    }
+    const normalize = s => s.toLowerCase().replace(/[’']/g, "'").replace(/\s+/g, " ").trim();
+    const isRight = normalize(val) === normalize(q.answer);
+    handleAttempt(q, isRight, val, inMistakeMode);
+  }
+
+  function handleAttempt(q, isRight, chosenVal, inMistakeMode) {
+    state.chosenOpt[q.id] = chosenVal;
+
+    if (!state.firstAttempt[q.id]) {
+      state.firstAttempt[q.id] = isRight ? "correct" : "wrong";
+    }
+
+    if (inMistakeMode) {
+      if (isRight) {
+        state.answers[q.id] = "corrected";
+      } else {
+        state.answers[q.id] = "wrong";
+      }
+    } else {
+      if (!state.answers[q.id]) {
+        state.answers[q.id] = isRight ? "correct" : "wrong";
+      }
+    }
+
+    saveState();
+    updateDashboard();
+    renderAllQuizzes();
+    renderMistakeNotebook();
+    checkPerfectCelebration();
+  }
+
+  function renderAllQuizzes() {
+    document.getElementById("vocabModeChoice").classList.toggle("active", !state.typingMode);
+    document.getElementById("vocabModeType").classList.toggle("active", state.typingMode);
+    document.getElementById("idiomModeChoice").classList.toggle("active", !state.typingMode);
+    document.getElementById("idiomModeType").classList.toggle("active", state.typingMode);
+
+    const vocabQs = QUESTIONS.filter(q => q.cat === "vocab");
+    document.getElementById("vocabQuizList").innerHTML = vocabQs.map(q => renderQuestionCard(q, false)).join("");
+
+    const idiomQs = QUESTIONS.filter(q => q.cat === "idioms");
+    document.getElementById("idiomsQuizList").innerHTML = idiomQs.map(q => renderQuestionCard(q, false)).join("");
+
+    const grammarContainer = document.getElementById("grammarQuizList");
+    grammarContainer.innerHTML = GRAMMAR_PATTERNS.map(g => {
+      const qs = QUESTIONS.filter(q => q.cat === "grammar" && q.group === g.id);
+      return `
+        <div class="grammar-intro">
+          <h3>${escHtml(g.title)}</h3>
+          <div class="grammar-formula">${escHtml(g.formula)}</div>
+          <div style="font-size:0.9rem; color:#374151;">${escHtml(g.desc)}</div>
+        </div>
+        ${qs.map(q => renderQuestionCard(q, false)).join("")}
+      `;
+    }).join("");
+  }
+
+  function renderMistakeNotebook() {
+    const wrongQs = QUESTIONS.filter(q => state.answers[q.id] === "wrong");
+    const correctedQs = QUESTIONS.filter(q => state.answers[q.id] === "corrected");
+
+    document.getElementById("mistakePendingNum").textContent = wrongQs.length;
+    document.getElementById("mistakeFixedNum").textContent = correctedQs.length;
+
+    const listEl = document.getElementById("mistakeList");
+    if (wrongQs.length === 0 && correctedQs.length === 0) {
+      listEl.innerHTML = `
+        <div class="empty-state">
+          <div style="font-size:2.4rem; margin-bottom:8px;">🌟</div>
+          <h3 style="margin:0 0 6px; color:var(--primary);">目前沒有任何錯題！</h3>
+          <p style="margin:0; color:var(--text-muted);">去進行單字、片語和句型測驗吧，如果有答錯的題目會自動收錄在這裡。</p>
+        </div>
+      `;
+      return;
+    }
+
+    let html = "";
+    if (wrongQs.length === 0) {
+      html += `
+        <div class="empty-state" style="margin-bottom:18px; border-color:var(--holly); background:#f0fdf4;">
+          <div style="font-size:2.2rem; margin-bottom:6px;">🎉</div>
+          <h3 style="margin:0 0 6px; color:var(--holly);">太棒了！所有錯題皆已訂正完成！</h3>
+          <p style="margin:0; color:#166534;">你已經成功補回所有錯題分數，若全部 50 題都已作答即可獲得滿分 100 分！</p>
+        </div>
+      `;
+    } else {
+      html += `<h3 style="color:var(--crimson); margin-bottom:10px;">📌 待訂正題目（共 ${wrongQs.length} 題，訂正答對每題補回 2 分）</h3>`;
+      html += wrongQs.map(q => renderQuestionCard(q, true)).join("");
+    }
+
+    if (correctedQs.length > 0) {
+      html += `<h3 style="color:var(--holly); margin:24px 0 10px;">✨ 已訂正完成記錄（共 ${correctedQs.length} 題）</h3>`;
+      html += correctedQs.map(q => renderQuestionCard(q, true)).join("");
+    }
+
+    listEl.innerHTML = html;
+  }
+
+  // ========================
+  // 7. DASHBOARD & CELEBRATION
+  // ========================
+  function updateDashboard() {
+    const total = QUESTIONS.length; // 50
+    let answered = 0;
+    let earnedCount = 0;
+    let wrongCount = 0;
+
+    QUESTIONS.forEach(q => {
+      const st = state.answers[q.id];
+      if (st) answered++;
+      if (st === "correct" || st === "corrected") earnedCount++;
+      if (st === "wrong") wrongCount++;
+    });
+
+    const score = Math.round((earnedCount / total) * 100);
+    const pct = Math.round((answered / total) * 100);
+
+    document.getElementById("scoreValue").textContent = score;
+    document.getElementById("mistakeCount").textContent = wrongCount;
+    document.getElementById("answeredCount").textContent = answered;
+    document.getElementById("masteryText").textContent = `${pct}%`;
+    document.getElementById("progressFill").style.width = `${pct}%`;
+
+    const scorePill = document.getElementById("scorePill");
+    scorePill.classList.toggle("perfect", score === 100);
+    document.getElementById("certBtn").style.display = score === 100 ? "inline-block" : "none";
+
+    // Section badges
+    const countDone = cat => QUESTIONS.filter(q => q.cat === cat && state.answers[q.id]).length;
+    document.getElementById("badge-vocab").textContent = `${countDone("vocab")}/34`;
+    document.getElementById("badge-idioms").textContent = `${countDone("idioms")}/7`;
+    document.getElementById("badge-grammar").textContent = `${countDone("grammar")}/9`;
+    document.getElementById("badge-mistakes").textContent = wrongCount;
+  }
+
+  function checkPerfectCelebration() {
+    const total = QUESTIONS.length;
+    const earned = QUESTIONS.filter(q => state.answers[q.id] === "correct" || state.answers[q.id] === "corrected").length;
+    if (earned === total && !state.celebrated) {
+      state.celebrated = true;
+      saveState();
+      openSummaryIfReady();
+    }
+  }
+
+  function openSummaryIfReady() {
+    const firstCorrect = QUESTIONS.filter(q => state.firstAttempt[q.id] === "correct").length;
+    const corrected = QUESTIONS.filter(q => state.answers[q.id] === "corrected").length;
+    const name = state.studentName.trim() || "挑戰同學";
+
+    document.getElementById("certStudentLine").textContent = `學生：${name}`;
+    document.getElementById("certStatsLine").textContent =
+      `首次作答答對：${firstCorrect} / 50 題 ｜ 錯題本訂正完成：${corrected} 題 ｜ 最終精熟度：100%`;
+    document.getElementById("celebrationModal").classList.add("open");
+  }
+
+  function closeModal() {
+    document.getElementById("celebrationModal").classList.remove("open");
+  }
+
+  function switchTab(tabName) {
+    document.querySelectorAll(".nav-btn").forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.tab === tabName);
+    });
+    document.querySelectorAll(".tab-panel").forEach(panel => {
+      panel.classList.toggle("active", panel.id === `tab-${tabName}`);
+    });
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function resetAllProgress() {
+    if (!confirm("確定要清除所有作答紀錄與錯題本並重新開始嗎？")) return;
+    state.answers = {};
+    state.firstAttempt = {};
+    state.chosenOpt = {};
+    state.celebrated = false;
+    saveState();
+    updateDashboard();
+    renderAllQuizzes();
+    renderMistakeNotebook();
+  }
+
+  // ========================
+  // 8. INIT
+  // ========================
+  window.addEventListener("DOMContentLoaded", () => {
+    loadState();
+
+    const nameInput = document.getElementById("studentNameInput");
+    nameInput.value = state.studentName || "";
+    nameInput.addEventListener("input", e => {
+      state.studentName = e.target.value;
+      saveState();
+    });
+
+    renderStudyHub();
+    renderAllQuizzes();
+    renderMistakeNotebook();
+    updateDashboard();
+  });
+</script>
+</body>
+</html>
